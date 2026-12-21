@@ -11,7 +11,7 @@
     if (!k){ m.textContent = 'Ce lien est incomplet. Demande le lien complet.'; return; }
     var b = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '='), function(c){ return c.charCodeAt(0); });
     var cle = await crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt']);
-    var rep = await fetch('c.bin?v=c10'), total = +rep.headers.get('content-length') || 14106411, d;
+    var rep = await fetch('c.bin?v=c11'), total = +rep.headers.get('content-length') || 14106484, d;
     if (rep.body && rep.body.getReader){
       var lect = rep.body.getReader(), bouts = [], recu = 0;
       for (;;){ var x = await lect.read(); if (x.done) break; bouts.push(x.value); recu += x.value.length; m.textContent = 'Chargement de l’aperçu… ' + Math.min(99, Math.round(100 * recu / total)) + ' %'; }
@@ -26,7 +26,7 @@
     await new Promise(function(r){ setTimeout(r, 0); });
     document.open(); document.write(site); document.close();
     /* la bande-annonce arrive à part, une fois la page affichée : d'ici là, son bouton montre l'avancée et ne lance rien */
-    var B = {"g":["b1.bin?v=c10",12712175],"p":["b2.bin?v=c10",6468604]}, v = document.getElementById('bande-annonce');
+    var B = {"g":["b1.bin?v=c11",12712175],"p":["b2.bin?v=c11",6468604]}, v = document.getElementById('bande-annonce');
     if (B && v){
       var pret = false, leg = document.querySelector('#jouer-ba .leg small'), mot = leg && leg.textContent;
       document.addEventListener('click', function(ev){

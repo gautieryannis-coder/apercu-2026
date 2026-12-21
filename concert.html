@@ -11,7 +11,7 @@
     if (!k){ m.textContent = 'Ce lien est incomplet. Demande le lien complet.'; return; }
     var b = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '='), function(c){ return c.charCodeAt(0); });
     var cle = await crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt']);
-    var rep = await fetch('c.bin?v=c5'), total = +rep.headers.get('content-length') || 14305140, d;
+    var rep = await fetch('c.bin?v=c6'), total = +rep.headers.get('content-length') || 14052798, d;
     if (rep.body && rep.body.getReader){
       var lect = rep.body.getReader(), bouts = [], recu = 0;
       for (;;){ var x = await lect.read(); if (x.done) break; bouts.push(x.value); recu += x.value.length; m.textContent = 'Chargement de l’aperçu… ' + Math.min(99, Math.round(100 * recu / total)) + ' %'; }

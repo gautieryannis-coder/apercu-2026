@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Aperçu</title>
+<style>html{background:#1c1d20;color:#f1f2f4;font:500 18px/1.5 system-ui}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}</style></head><body><p id="m">Ouverture…</p><script>
+(async()=>{const m=document.getElementById('m');try{const c=await caches.open('apercu-site-cle'),k=(location.hash.match(/k=([A-Za-z0-9_-]{43})/)||[])[1],B=location.pathname.replace(/[^/]*$/,'');
+if(k)await c.put(B+'cle',new Response(Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0))));else if(!await c.match(B+'cle')){m.textContent='Ce lien est incomplet. Ouvre le lien complet.';return}
+await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});const r=await navigator.serviceWorker.ready;await new Promise(o=>{const h=new MessageChannel;h.port1.onmessage=o;r.active.postMessage({vider:1},[h.port2]);setTimeout(o,1500)});
+if(!navigator.serviceWorker.controller)await Promise.race([new Promise(o=>navigator.serviceWorker.addEventListener('controllerchange',o,{once:true})),new Promise(o=>setTimeout(o,2000))]);
+location.replace('v/index.html')}catch(e){m.textContent='Ton navigateur bloque l’aperçu. Ouvre le lien dans Safari ou Chrome, hors navigation privée.'}})()</script></body></html>
